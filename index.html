@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tanmay Pawar — Software Engineer</title>
+  <meta name="description" content="Tanmay Pawar — Software Engineer building AI agents, simulation tooling and production data platforms. Autodesk, KCap Biotechnology Fund, Persistent Systems. MS @ Northeastern." />
+  <meta property="og:title" content="Tanmay Pawar — Software Engineer" />
+  <meta property="og:description" content="AI agents, simulation tooling and production data platforms." />
+  <meta name="theme-color" content="#07090e" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%2307090e'/><text x='50%' y='56%' text-anchor='middle' dominant-baseline='middle' font-family='Arial Black,Arial' font-weight='900' font-size='30' fill='%2360a5fa'>TP</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="is-loading">
+
+  <!-- ================= PRELOADER ================= -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader-top mono"><span>TANMAY PAWAR</span><span>PORTFOLIO — 2026</span></div>
+    <div class="loader-name"><span class="loader-line"><span>Software engineer</span></span><span class="loader-line"><span>building AI agents &amp; systems</span></span></div>
+    <div class="loader-count"><span id="loaderNum">000</span></div>
+    <div class="loader-bar"><span id="loaderBar"></span></div>
+  </div>
+
+  <!-- ================= FX LAYERS ================= -->
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="cursor" id="cursor" aria-hidden="true"><span class="cursor-label" id="cursorLabel"></span></div>
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+  <div class="preview" id="preview" aria-hidden="true">
+    <div class="preview-inner" id="previewInner"></div>
+  </div>
+
+  <!-- ================= HUD ================= -->
+  <header class="hud hud-top">
+    <a href="#hero" class="hud-logo"><span class="mark">TP</span><span class="mono hide-s">tanmay.pawar</span></a>
+    <div class="hud-status mono hide-s"><span class="live"></span>Available for full-time · Jan 2027</div>
+    <div class="hud-actions">
+      <button class="hud-btn mono" id="openTerm">&gt;_ <kbd>/</kbd></button>
+      <button class="hud-btn menu-btn" id="menuBtn" aria-label="Menu"><span class="mono">MENU</span><i></i><i></i></button>
+    </div>
+  </header>
+  <div class="hud hud-bottom mono" aria-hidden="true">
+    <div class="hud-clock hide-s">BOS <span id="clock">--:--:--</span></div>
+    <div class="hud-section"><span id="secName">INDEX</span> <span class="sep">/</span> <span id="secNum">01</span><span class="dim">/08</span></div>
+  </div>
+  <div class="hud-rail" aria-hidden="true"><span id="rail"></span></div>
+
+  <!-- ================= MENU ================= -->
+  <nav class="menu" id="menu" aria-hidden="true">
+    <div class="menu-bg"></div>
+    <div class="menu-inner">
+      <ul class="menu-links">
+        <li><a href="#hero"><small>01</small><span>Index</span></a></li>
+        <li><a href="#about"><small>02</small><span>About</span></a></li>
+        <li><a href="#experience"><small>04</small><span>Experience</span></a></li>
+        <li><a href="#case"><small>05</small><span>Case study</span></a></li>
+        <li><a href="#projects"><small>06</small><span>Projects</span></a></li>
+        <li><a href="#contact"><small>08</small><span>Contact</span></a></li>
+      </ul>
+      <div class="menu-side mono">
+        <p class="dim">// elsewhere</p>
+        <a href="https://github.com/Tanmay6461" target="_blank" rel="noopener">GitHub ↗</a>
+        <a href="https://linkedin.com/in/tanmaypawar2131" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a href="assets/Tanmay_Pawar_Resume.pdf" target="_blank" rel="noopener">Résumé ↗</a>
+        <a href="mailto:tanmaypawar6461@gmail.com">Email ↗</a>
+      </div>
+    </div>
+  </nav>
+
+  <main id="smooth">
+
+    <!-- ================= 01 HERO ================= -->
+    <section class="hero" id="hero" data-section="INDEX">
+      <div class="hero-meta mono">
+        <span>(SWE) — AI agents · simulation · data</span>
+        <span class="hide-s">42.3601° N, 71.0589° W</span>
+        <span>©2026</span>
+      </div>
+
+      <h1 class="hero-name" aria-label="Tanmay Pawar">
+        <span class="row row-1"><span class="fit" data-fit="TANMAY">TANMAY</span></span>
+        <span class="row row-2">
+          <span class="hero-side">
+            <span class="mono dim">based in</span>
+            <span>Boston, MA</span>
+            <span class="mono dim">building</span>
+            <span class="typed"><span id="typed">AI agents</span><i class="caret"></i></span>
+          </span>
+          <span class="fit" data-fit="PAWAR">PAWAR</span>
+        </span>
+      </h1>
+
+      <div class="hero-foot">
+        <div class="hf-col">
+          <span class="mono dim">Latest</span>
+          <p>SWE Intern at <b>Autodesk</b>. I shipped an MCP agent that runs FEA drop tests from one sentence.</p>
+        </div>
+        <div class="hf-col hide-s">
+          <span class="mono dim">Before</span>
+          <p>KCap Biotechnology Fund · Persistent Systems</p>
+        </div>
+        <div class="hf-col hide-s">
+          <span class="mono dim">Study</span>
+          <p>M.S. Information Systems, Northeastern — Dec 2026</p>
+        </div>
+        <a href="#about" class="hf-scroll" data-cursor="scroll"><span class="mono">SCROLL</span><span class="arrow-down">↓</span></a>
+      </div>
+    </section>
+
+    <!-- ================= 02 MANIFESTO ================= -->
+    <section class="manifesto" id="about" data-section="ABOUT">
+      <p class="mono label">(02) — ABOUT</p>
+      <p class="manifesto-text" id="manifesto">
+        I build software that does real engineering work. That means <em class="c-yellow">AI agents</em> that set up and solve simulations,
+        <em class="c-teal">test infrastructure</em> that keeps solvers honest on every push, and <em class="c-blue">data platforms</em>
+        that turn messy documents into decisions. I care about <em class="c-purple">systems that ship</em> and keep running after the demo is over.
+      </p>
+      <div class="manifesto-foot mono">
+        <span>Python · C++ · TypeScript · SQL · C#</span>
+        <span>4+ yrs building production systems</span>
+      </div>
+    </section>
+
+    <!-- ================= 03 BENTO ================= -->
+    <section class="bento-wrap" id="numbers" data-section="NUMBERS">
+      <div class="bento">
+        <div class="tile t-big" style="--c: var(--teal)" data-cursor="">
+          <span class="mono tile-label">Solver regression · Autodesk</span>
+          <div class="tile-num"><span class="pre">~</span><span class="count" data-to="1000">0</span></div>
+          <p>regression cases, up from <b>24</b>, run in Jenkins on Windows + Linux on every push upstream.</p>
+          <div class="bars" aria-hidden="true"><span style="--h:6%"></span><span style="--h:100%"></span></div>
+          <div class="bars-label mono"><span>before · 24</span><span>after · ~1,000</span></div>
+        </div>
+        <div class="tile t-wide" style="--c: var(--green)">
+          <span class="mono tile-label">KCap · reconciliation engine</span>
+          <div class="tile-num"><span class="count" data-to="70">0</span><span class="suf">%+</span></div>
+          <p>of drug-program update approvals automated across 500+ companies.</p>
+        </div>
+        <div class="tile" style="--c: var(--yellow)">
+          <span class="mono tile-label">SQL Server</span>
+          <div class="tile-num sm"><span class="count" data-to="30">0</span><span class="suf">s→4s</span></div>
+          <p>query latency</p>
+        </div>
+        <div class="tile" style="--c: var(--purple)">
+          <span class="mono tile-label">Prompt injection</span>
+          <div class="tile-num sm"><span class="count" data-to="100">0</span><span class="suf">%→0</span></div>
+          <p>attack success</p>
+        </div>
+        <div class="tile t-tall t-clock" style="--c: var(--blue)">
+          <span class="mono tile-label">Local time · Boston</span>
+          <div class="analog" aria-hidden="true">
+            <span class="hand h" id="hh"></span><span class="hand m" id="hm"></span><span class="hand s" id="hs"></span><span class="pin"></span>
+          </div>
+          <p class="mono" id="clockBig">--:--</p>
+          <p class="dim">Open to relocation · US</p>
+        </div>
+        <div class="tile" style="--c: var(--blue)">
+          <span class="mono tile-label">LLM pipeline</span>
+          <div class="tile-num sm"><span class="count" data-to="500">0</span><span class="suf">+</span></div>
+          <p>sell-side models → ~70 fields</p>
+        </div>
+        <div class="tile" style="--c: var(--teal)">
+          <span class="mono tile-label">GCP</span>
+          <div class="tile-num sm"><span class="count" data-to="20">0</span><span class="suf">+</span></div>
+          <p>production pipelines deployed</p>
+        </div>
+        <a class="tile t-link" href="https://github.com/Tanmay6461" target="_blank" rel="noopener" style="--c: var(--text)" data-cursor="open">
+          <span class="mono tile-label">GitHub</span>
+          <span class="tile-arrow">↗</span>
+          <p class="big">@Tanmay6461</p>
+        </a>
+      </div>
+    </section>
+
+    <!-- ================= 04 EXPERIENCE (horizontal) ================= -->
+    <section class="hscroll" id="experience" data-section="EXPERIENCE">
+      <div class="htrack" id="htrack">
+        <div class="hpanel hpanel-intro">
+          <p class="mono label">(04) — EXPERIENCE</p>
+          <h2 class="giant">Where<br/>I've<br/><span class="outline">worked</span></h2>
+          <p class="mono dim hint">scroll →</p>
+        </div>
+
+        <article class="hpanel job" style="--c: var(--blue)">
+          <div class="job-bg">AUTODESK</div>
+          <div class="job-head">
+            <span class="mono">01</span>
+            <span class="mono">MAY → AUG 2026 · BOSTON (REMOTE)</span>
+          </div>
+          <h3 class="job-co">Autodesk</h3>
+          <p class="job-role">Software Engineer Intern · Fusion Simulation</p>
+          <div class="job-body">
+            <ul>
+              <li>Built an <b>MCP-based AI agent</b> that sets up, solves and reports the weakest point of an FEA drop test from one natural-language prompt.</li>
+              <li>UX research <b>picked it for hands-on customer feedback studies</b>.</li>
+              <li>Prototyped in-workspace drop tests: <b>C++ APIs</b> for local FEA solves, with parameters routed through a distributed compute server.</li>
+              <li>Grew regression testing <b>~40× (24 → ~1,000 cases)</b> from real Fusion and Inventor runs, gated in <b>Jenkins CI</b> on Windows + Linux.</li>
+              <li>Wrote a costed 8–12 week productionization plan for two FY27 priorities and <b>presented it to senior leadership</b>.</li>
+            </ul>
+            <div class="job-kpis">
+              <div><b>~40×</b><span>regression coverage</span></div>
+              <div><b>3</b><span>ways to run a drop test</span></div>
+              <div><b>2</b><span>OSes gated in CI</span></div>
+            </div>
+          </div>
+          <div class="tags"><span>C++</span><span>MCP</span><span>AI agents</span><span>FEA</span><span>Jenkins</span></div>
+        </article>
+
+        <article class="hpanel job" style="--c: var(--teal)">
+          <div class="job-bg">KCAP</div>
+          <div class="job-head">
+            <span class="mono">02</span>
+            <span class="mono">DEC 2025 → MAY 2026 · BOSTON</span>
+          </div>
+          <h3 class="job-co">KCap Biotech Fund</h3>
+          <p class="job-role">Software Engineer Co-op</p>
+          <div class="job-body">
+            <ul>
+              <li>Automated <b>70%+ of drug-program approvals</b> across 500+ companies with a three-source, 12-rule reconciliation engine, with an audit trail for every decision.</li>
+              <li>Built the <b>Python REST APIs + React frontend</b> analysts used to review valuations and approve flagged updates.</li>
+              <li>Designed a <b>six-layer DSPy + Prefect LLM pipeline</b> that turns 500+ sell-side models into ~70 fields per indication, saving 30–45 min per model.</li>
+              <li>Built event-driven ingestion (Pub/Sub, WebSocket news) and async <b>Playwright SSO scrapers</b> for six portals, and deployed <b>20+ pipelines to GCP</b>.</li>
+            </ul>
+            <div class="job-kpis">
+              <div><b>70%+</b><span>approvals automated</span></div>
+              <div><b>500+</b><span>models parsed</span></div>
+              <div><b>20+</b><span>prod pipelines</span></div>
+            </div>
+          </div>
+          <div class="tags"><span>Python</span><span>React</span><span>DSPy</span><span>Prefect</span><span>GCP</span><span>Playwright</span></div>
+        </article>
+
+        <article class="hpanel job" style="--c: var(--yellow)">
+          <div class="job-bg">PERSISTENT</div>
+          <div class="job-head">
+            <span class="mono">03</span>
+            <span class="mono">JUL 2022 → JUL 2024 · PUNE</span>
+          </div>
+          <h3 class="job-co">Persistent Systems</h3>
+          <p class="job-role">Software Engineer</p>
+          <div class="job-body">
+            <ul>
+              <li>Cut SQL Server query latency from <b>30 s to ~4 s</b> with indexing and execution-plan tuning.</li>
+              <li>Built <b>C#/.NET REST APIs</b> and T-SQL procedures behind production reporting apps.</li>
+              <li>Cut ETL failures by <b>20%</b> and manual interventions by <b>40%</b> by automating Python/Airflow pipelines on AWS.</li>
+              <li>Improved 10+ GB <b>PySpark</b> jobs by +20% throughput and −15% runtime, and cut input-data issues by 50%.</li>
+            </ul>
+            <div class="job-kpis">
+              <div><b>7.5×</b><span>faster queries</span></div>
+              <div><b>−40%</b><span>manual fixes</span></div>
+              <div><b>−50%</b><span>data issues</span></div>
+            </div>
+          </div>
+          <div class="tags"><span>C#</span><span>.NET</span><span>SQL Server</span><span>Airflow</span><span>PySpark</span><span>AWS</span></div>
+        </article>
+
+        <div class="hpanel hpanel-end">
+          <p class="mono dim">next →</p>
+          <h2 class="giant"><span class="outline">a closer</span><br/>look</h2>
+        </div>
+      </div>
+      <div class="hprogress"><span id="hprog"></span></div>
+    </section>
+
+    <!-- ================= 05 CASE STUDY (sticky) ================= -->
+    <section class="case" id="case" data-section="CASE STUDY">
+      <div class="case-intro">
+        <p class="mono label">(05) — CASE STUDY · AUTODESK · SUMMER 2026</p>
+        <h2 class="case-title">Drop test in Design<br/><span>+ solver regression</span></h2>
+      </div>
+
+      <div class="case-grid">
+        <div class="case-steps">
+          <div class="step" data-step="0" style="--c: var(--yellow)">
+            <span class="mono step-n">01 / THE QUESTION</span>
+            <h3>Can you drop-test a part without leaving Design?</h3>
+            <p>Running a drop test in Fusion meant switching to the Simulation workspace and setting up a study. The goal was to find out whether it could happen <b>right where people design</b>, on the same solver.</p>
+          </div>
+          <div class="step" data-step="1" style="--c: var(--teal)">
+            <span class="mono step-n">02 / DESIGN PALETTE · PROTOTYPE</span>
+            <h3>One click: create &amp; solve.</h3>
+            <p>Set the drop height, velocity and direction in a palette, then hit <i>Create &amp; Solve</i>. Under the hood are C++ APIs for local FEA solves, with solver parameters routed through a distributed compute server.</p>
+          </div>
+          <div class="step" data-step="2" style="--c: var(--yellow)">
+            <span class="mono step-n">03 / AI AGENT · PROTOTYPE</span>
+            <h3>Or just ask for it.</h3>
+            <p>An <b>MCP-based agent</b> turns one sentence into a full study: it sets up the drop, solves it, and reports the weakest point. UX research picked it for hands-on customer studies.</p>
+          </div>
+          <div class="step" data-step="3" style="--c: var(--green)">
+            <span class="mono step-n">04 / RESULTS ON THE MODEL · PROTOTYPE</span>
+            <h3>Results where you design.</h3>
+            <p>A safety-factor heat map, a callout on the weakest point, the floor plane and the drop arrow, all drawn directly on the design model. No workspace switch.</p>
+          </div>
+          <div class="step" data-step="4" style="--c: var(--purple)">
+            <span class="mono step-n">05 / REGRESSION FRAMEWORK · PRODUCTION</span>
+            <h3>24 → ~1,000 real cases, on every push.</h3>
+            <p>I harvested cases from real Fusion and Inventor runs and wired them into Jenkins on Windows and Linux. The full suite gates the build, and teams can drop to a fast smoke tier for a single run.</p>
+          </div>
+          <div class="step" data-step="5" style="--c: var(--blue)">
+            <span class="mono step-n">06 / OUTCOME</span>
+            <h3>Feasibility answered. Infrastructure landing. Prototype banked.</h3>
+            <p>I left a costed 8–12 week production plan behind, aligned to two FY27 Simulation priorities and presented to senior leadership.</p>
+          </div>
+        </div>
+
+        <div class="case-stage">
+          <div class="stage-frame">
+            <div class="stage-bar mono"><i></i><i></i><i></i><span id="stageTitle">fusion · design workspace</span><em>illustrative demo</em></div>
+
+            <div class="scene active" data-scene="0">
+              <div class="ways3">
+                <div style="--c: var(--blue)"><span class="mono">A</span><b>Simulation workspace</b><small>the existing path</small></div>
+                <div style="--c: var(--teal)"><span class="mono">B</span><b>Design palette</b><small>new · one click</small></div>
+                <div style="--c: var(--yellow)"><span class="mono">C</span><b>AI agent</b><small>new · plain English</small></div>
+              </div>
+              <div class="ways-arrow mono">↓ one solver ↓</div>
+              <div class="ways-solver">FEA drop-test solver</div>
+            </div>
+
+            <div class="scene" data-scene="1">
+              <div class="palette">
+                <label>Drop height <output id="hOut">1.5 m</output></label>
+                <input type="range" min="0.2" max="3" step="0.1" value="1.5" id="hRange" />
+                <label>Impact orientation</label>
+                <div class="seg"><button class="on">Corner</button><button>Edge</button><button>Face</button></div>
+                <button class="solve" id="solveBtn" data-cursor="solve">Create &amp; Solve</button>
+                <div class="solve-bar"><span id="solveFill"></span></div>
+                <p class="mono small" id="solveMsg">ready. Try the slider and the button.</p>
+              </div>
+            </div>
+
+            <div class="scene" data-scene="2">
+              <div class="chat" id="chat">
+                <div class="msg user">Drop this from 1.5 m onto its corner.</div>
+                <div class="msg bot"><span class="mono">▸ create_drop_test(height=1.5, orient="corner")</span></div>
+                <div class="msg bot"><span class="mono">▸ solve() … done</span></div>
+                <div class="msg bot">Weakest point: <b>mounting boss, lower-left</b>. Min safety factor <b class="warn">0.82</b>. Consider adding a fillet.</div>
+              </div>
+            </div>
+
+            <div class="scene" data-scene="3">
+              <svg viewBox="0 0 300 210" class="heat-svg" aria-hidden="true">
+                <defs>
+                  <radialGradient id="hot" cx="22%" cy="78%" r="70%">
+                    <stop offset="0%" stop-color="#f43f5e" /><stop offset="25%" stop-color="#fbbf24" /><stop offset="55%" stop-color="#34d399" /><stop offset="100%" stop-color="#3b82f6" />
+                  </radialGradient>
+                  <marker id="arr" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#60a5fa"/></marker>
+                </defs>
+                <line x1="10" y1="190" x2="290" y2="190" stroke="#64748b" stroke-dasharray="4 4" />
+                <g class="drop-obj">
+                  <path d="M70 60 L200 40 L250 90 L120 110 Z" fill="url(#hot)" opacity=".95" />
+                  <path d="M120 110 L250 90 L250 140 L120 160 Z" fill="url(#hot)" opacity=".75" />
+                  <path d="M70 60 L120 110 L120 160 L70 110 Z" fill="url(#hot)" />
+                  <circle cx="78" cy="112" r="6" class="ping" />
+                  <text x="90" y="136" class="callout">SF 0.82 ⚠</text>
+                </g>
+                <path d="M36 14 L36 70" stroke="#60a5fa" stroke-width="3" marker-end="url(#arr)" />
+              </svg>
+              <div class="legend mono"><span>SF</span><i></i><span>low → high</span></div>
+            </div>
+
+            <div class="scene" data-scene="4">
+              <pre class="mono ci" id="ciLog"></pre>
+            </div>
+
+            <div class="scene" data-scene="5">
+              <div class="pipeline">
+                <div><b>Author</b><small>3 entry points</small></div>
+                <div><b>Sim API</b><small>create · solve</small></div>
+                <div><b>Data model</b><small>study state</small></div>
+                <div><b>Compute</b><small>job dispatch</small></div>
+                <div><b>FEA solver</b><small>drop test</small></div>
+                <div><b>Design view</b><small>SF overlays</small></div>
+              </div>
+              <p class="mono small center">guarded by CI · every push · Windows + Linux</p>
+            </div>
+          </div>
+          <div class="stage-dots" id="stageDots"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 06 PROJECTS ================= -->
+    <section class="projects" id="projects" data-section="PROJECTS">
+      <div class="proj-head">
+        <p class="mono label">(06) — SELECTED PROJECTS</p>
+        <h2 class="giant">Things I've <span class="outline">built</span></h2>
+      </div>
+      <ul class="proj-list" id="projList">
+        <li class="proj" style="--c: var(--purple)" data-href="https://github.com/Tanmay6461/openclaw-safety"
+            data-desc="Security plugin for the OpenClaw AI agent. It tracks where session data came from and checks risky tool arguments before they run, returning allow / ask / block in about 0.3 ms (p95)."
+            data-kpis="100%→0%|attack success;33|injection scenarios;~570|tests">
+          <span class="proj-n mono">01</span>
+          <span class="proj-name">Provenance Guard</span>
+          <span class="proj-tags mono">TypeScript · npm · security</span>
+          <span class="proj-arrow">↗</span>
+          <p class="proj-mobile">An OpenClaw security plugin. Prompt-injection success went from 100% to 0% across 33 scenarios, with ~570 tests.</p>
+        </li>
+        <li class="proj" style="--c: var(--blue)" data-href="https://github.com/Tanmay6461/AI-Powered-Career-Platform"
+            data-desc="AI career platform. It parses résumés into Pydantic schemas, publishes portfolio sites with a chat editor that redeploys in seconds, and writes interview Q&amp;A with a retrieval-grounded agent."
+            data-kpis="LangGraph|agents;Cohere|rerank-gated;Cloud Run|deploys">
+          <span class="proj-n mono">02</span>
+          <span class="proj-name">BotFolio</span>
+          <span class="proj-tags mono">FastAPI · LangGraph · Snowflake</span>
+          <span class="proj-arrow">↗</span>
+          <p class="proj-mobile">Gen-AI career platform: résumé → portfolio site, plus a retrieval-grounded interview prep agent.</p>
+        </li>
+        <li class="proj" style="--c: var(--yellow)" data-href="https://github.com/Tanmay6461/mochi"
+            data-desc="A macOS app that lives in the MacBook notch. It watches Claude Code and Codex sessions, lets you answer their permission prompts without switching windows, and switches between projects."
+            data-kpis="Swift|native macOS;Hooks|Claude Code · Codex;Unix|socket IPC">
+          <span class="proj-n mono">03</span>
+          <span class="proj-name">NotchPet</span>
+          <span class="proj-tags mono">Swift · macOS · dev tools</span>
+          <span class="proj-arrow">↗</span>
+          <p class="proj-mobile">A notch app that watches your AI coding sessions and lets you approve their prompts in place.</p>
+        </li>
+        <li class="proj" style="--c: var(--teal)" data-href="https://github.com/Tanmay6461/Clinical_data_extraction"
+            data-desc="Pulls 8-K/10-K/10-Q filings from SEC EDGAR, extracts drug-development programs with LLMs, canonicalizes drug aliases and summarizes the results into clinical insights."
+            data-kpis="EDGAR|source;2-stage|LLM pipeline;FastAPI|+ Streamlit">
+          <span class="proj-n mono">04</span>
+          <span class="proj-name">SEC Drug Pipeline</span>
+          <span class="proj-tags mono">Python · Gemini · GCS</span>
+          <span class="proj-arrow">↗</span>
+          <p class="proj-mobile">LLM extraction of drug-development pipelines from SEC filings.</p>
+        </li>
+        <li class="proj" style="--c: var(--green)" data-href="https://github.com/Tanmay6461/PyTract"
+            data-desc="Extracts and standardizes data from PDFs and web pages, benchmarking open-source tools (pdfplumber, Docling, MarkItDown) against enterprise document AI. Output is stored in S3."
+            data-kpis="PDF+Web|sources;Markdown|standard output;S3|storage">
+          <span class="proj-n mono">05</span>
+          <span class="proj-name">PyTract</span>
+          <span class="proj-tags mono">Python · FastAPI · AWS</span>
+          <span class="proj-arrow">↗</span>
+          <p class="proj-mobile">PDF and web data extraction, standardized to Markdown.</p>
+        </li>
+      </ul>
+      <a class="proj-more mono" href="https://github.com/Tanmay6461?tab=repositories" target="_blank" rel="noopener" data-cursor="open">all repositories on GitHub ↗</a>
+    </section>
+
+    <!-- ================= 07 STACK ================= -->
+    <section class="stack" id="stack" data-section="STACK">
+      <div class="marquee" data-dir="1"><div class="mq-track">Python ✦ C++ ✦ TypeScript ✦ SQL ✦ C# ✦ JavaScript ✦&nbsp;</div></div>
+      <div class="marquee outline-mq" data-dir="-1"><div class="mq-track">LangGraph ✦ DSPy ✦ MCP ✦ RAG ✦ LangChain ✦ Gemini ✦&nbsp;</div></div>
+      <div class="marquee" data-dir="1"><div class="mq-track">GCP ✦ AWS ✦ Docker ✦ Jenkins ✦ Airflow ✦ Prefect ✦ PySpark ✦ Snowflake ✦&nbsp;</div></div>
+
+      <div class="stack-grid">
+        <div style="--c: var(--blue)"><h4 class="mono">Languages</h4><p>Python, C++, SQL, C#, JavaScript, TypeScript</p></div>
+        <div style="--c: var(--yellow)"><h4 class="mono">Gen-AI / NLP</h4><p>LangGraph, LangChain, DSPy, MCP, RAG, Gemini, LLM evaluation, Cohere Rerank</p></div>
+        <div style="--c: var(--teal)"><h4 class="mono">Backend &amp; Frontend</h4><p>REST APIs, FastAPI, React, PostgreSQL, MS SQL Server, SQLAlchemy</p></div>
+        <div style="--c: var(--purple)"><h4 class="mono">Cloud &amp; DevOps</h4><p>GCP, AWS, Azure, Docker, Linux, Jenkins, GitHub Actions, GitLab CI</p></div>
+        <div style="--c: var(--green)"><h4 class="mono">Data</h4><p>Airflow, Prefect, PySpark, Snowflake, dbt, Pandas, NumPy</p></div>
+        <div style="--c: var(--red)"><h4 class="mono">Education</h4><p>M.S. Information Systems, Northeastern ('26)<br/>B.E. Computer Engineering, SPPU ('22)</p></div>
+      </div>
+    </section>
+
+    <!-- ================= 08 CONTACT ================= -->
+    <section class="contact" id="contact" data-section="CONTACT">
+      <p class="mono label">(08) — CONTACT</p>
+      <h2 class="contact-big" id="contactBig"><span class="fit" data-fit="LET'S TALK">LET'S TALK</span></h2>
+      <div class="contact-row">
+        <p class="contact-copy">I graduate in December 2026 and I'm looking for <b>full-time software engineering roles</b>: AI agents, backend, data platforms or dev tooling.</p>
+        <button class="email-btn magnetic" id="copyEmail" data-email="tanmaypawar6461@gmail.com" data-cursor="copy">
+          <span class="email-circle"><span>Copy<br/>email</span></span>
+        </button>
+      </div>
+      <footer class="contact-foot mono">
+        <a href="mailto:tanmaypawar6461@gmail.com" class="ulink">tanmaypawar6461@gmail.com</a>
+        <div class="contact-links">
+          <a href="https://linkedin.com/in/tanmaypawar2131" target="_blank" rel="noopener" class="ulink">LinkedIn</a>
+          <a href="https://github.com/Tanmay6461" target="_blank" rel="noopener" class="ulink">GitHub</a>
+          <a href="assets/Tanmay_Pawar_Resume.pdf" target="_blank" rel="noopener" class="ulink">Résumé</a>
+          <a href="#hero" class="ulink">Back to top ↑</a>
+        </div>
+        <span class="dim">© <span id="year"></span> Tanmay Pawar · built by hand, no templates</span>
+      </footer>
+    </section>
+  </main>
+
+  <div class="toast mono" id="toast">copied to clipboard ✓</div>
+
+  <!-- ================= TERMINAL ================= -->
+  <div class="term" id="term" aria-hidden="true">
+    <div class="term-win">
+      <div class="stage-bar mono"><i></i><i></i><i></i><span>tanmay@portfolio: ~</span><button id="closeTerm" aria-label="Close">✕</button></div>
+      <div class="term-body" id="termBody"></div>
+      <form class="term-input" id="termForm" autocomplete="off">
+        <span class="prompt">➜ ~</span><input id="termIn" spellcheck="false" aria-label="Terminal input" />
+      </form>
+    </div>
+  </div>
+
+  <script src="assets/vendor/gsap.min.js"></script>
+  <script src="assets/vendor/ScrollTrigger.min.js"></script>
+  <script src="assets/vendor/lenis.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
